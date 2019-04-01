@@ -163,7 +163,7 @@ The endpoint `name` changes the name of a device.
 {
     'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
     'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19',
-    'name': 'sunti'
+    'name': 'quint'
 }
 ```
 ***returns*:**
@@ -173,7 +173,7 @@ The endpoint `name` changes the name of a device.
     'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
     'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
     'power': 1, 
-    'name': 'sunti'
+    'name': 'quint'
 }
 ```
 
@@ -193,4 +193,115 @@ The endpoint `remove` deletes the device
 
 If you want the `file` your next part of the endpoint is a `device uuid`
 
-# ...
+The next part of the endpoint is a `device uuid`.
+
+Now you you chose between the endpoints `all`, `create` or a `user uuid`.
+
+If you chose `create` the input **data** looks like this:
+
+***input*:**
+```python
+{
+    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
+    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'filename': 'cryptic', 
+    'content': 'the best'
+}
+```
+***returns*:**
+```python
+{
+    'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'filename': 'cryptic', 
+    'uuid': '3fa20793-41cf-4508-bf54-476acc8b4c23', 
+    'content': 'the best'
+}
+```
+
+If you chose `all` your input and output looks like this:
+
+***input*:**
+```python
+{
+    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
+    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'filename': 'cryptic', 
+    'content': 'the best'
+}
+```
+***returns*:**
+```python
+{
+    'files': [{
+        'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+        'content': 'the best', 
+        'uuid': '3fa20793-41cf-4508-bf54-476acc8b4c23', 
+        'filename': 'cryptic'
+    }]
+}
+```
+
+Else you next part of the endpoint is a `file uuid`.
+
+The endpoint `info` gives you some information about the file.
+
+***input*:**
+```python
+{
+    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
+    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'filename': 'cryptic', 
+    'content': 'the best', 
+    'file_uuid': '718a808a-4001-46d1-9c36-b036f06d110e'
+}
+```
+***returns*:**
+```python
+{
+    'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'content': 'the best', 
+    'uuid': '718a808a-4001-46d1-9c36-b036f06d110e', 
+    'filename': 'cryptic'
+}
+```
+
+The endpoint `removes` deletes a file:
+
+***input*:**
+```python
+{
+    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
+    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
+    'filename': 'cryptic', 
+    'content': 'the best', 
+    'file_uuid': '718a808a-4001-46d1-9c36-b036f06d110e'
+}
+```
+***returns*:**
+```python
+{'ok': True}
+```
+
+The endpoint `update` updates a file:
+
+***input*:**
+```python
+{
+    'user_uuid': '9ec72068-5d62-45d5-bedf-612794ae6988', 
+    'device_uuid': '42e4d805-c627-413c-98d0-b618ae7e1754', 
+    'filename': 'new', 
+    'content': 'the better one', 
+    'file_uuid': '694f8bf2-b38e-4b0e-8266-b8c6864ab824'
+}
+```
+***returns*:**
+```python
+{
+    'device': '42e4d805-c627-413c-98d0-b618ae7e1754', 
+    'content': 'the better one', 
+    'uuid': '694f8bf2-b38e-4b0e-8266-b8c6864ab824', 
+    'filename': 'new'
+}
+```
+
+If something goes wrong, try to print the `['error']` of the response.
