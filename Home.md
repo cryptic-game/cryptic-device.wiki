@@ -163,7 +163,7 @@ The endpoint `name` changes the name of a device.
 {
     'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
     'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19',
-    'name': 'quint'
+    'name': 'sunti'
 }
 ```
 ***returns*:**
