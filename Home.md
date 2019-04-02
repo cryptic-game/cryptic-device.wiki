@@ -59,7 +59,7 @@ Then you have 2 options:
 ```python
 {
     'powered_on': True, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19',  # The owner
+    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19',
     'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
     'power': 1, 
     'name': 'kore'
@@ -69,7 +69,7 @@ Then you have 2 options:
 
 ***input*:**
 ```python
-{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}  # The device uuid from 3.
+{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}
 ```
 ***returns*:**
 ```python
