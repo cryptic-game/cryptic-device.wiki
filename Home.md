@@ -7,20 +7,22 @@
 1. `user_uuid` is the unique identifier for a user account in the game.
 2. `device_uuid` is the unique identifier for a device.
 3. `name` is the new name for changing a device's name.
-##### There are two types of endpoints:
+##### Explanation of *endpoints*:
 ```r
-/public                # The endpoint every user has access to
-    /<string:uuid>     # The device's uuid
-        /info          # Get information about a device -> device.serialize
-        /ping          # Ping a device -> device.powered_on
-/private               # The endpoint only the owner has access to
-    /<string:uuid>     # The device's uuid
-        /info          # Get private information about the device -> device.serialize
-        /power         # Turn the device on/off
-        /name          # Change the name of the device
-        /remove        # Delete a device
-    /all               # Get a list of all devices
-    /create            # Create a device
+# Endpoints for user
+
+/info          # Get information about a device -> device.serialize
+/ping          # Ping a device -> device.powered_on
+/power         # Turn the device on/off
+/change_name   # Change the name of the device
+/delete        # Delete a device
+/all           # Get a list of all devices
+/create        # Create a device
+
+# Endpoints for microservices
+
+/exist         # Returns if a device exists
+
 ```
 ---
 ### File:
@@ -32,28 +34,25 @@
 5. `content` is also for creating and updating a file.
 ##### Explanation of endpoints:
 ```r
-/<string:device>        # Endpoint that doesn't require a file uuid
-    /<string:uuid>      # Endpoint that requires uuid
-        /info           # Get information about a file
-        /update         # Update a file
-        /remove         # Delete a file
-    /all                # Get all files of a device
-    /create             # Create a new file
+# Endpoints for user
+
+/info           # Get information about a file
+/update         # Update a file
+/delete         # Delete a file
+/all            # Get all files of a device
+/create         # Create a new file
 ```
 ---
 ### Let's talk about the endpoints:
-The first part of the endpoint is either `device` or `file`, depending on what you want.
+>The first part of the endpoint is either `device` or `file`, depending on what you want.
 
-If you want `device` you now have to choose between `public` and `private`.
+#### If you want `device` you now have to choose **7** endpoints.
 
-If you chose `public`, the next part of the endpoint has to be a `device uuid`.
-
-Then you have 2 options:
 * The endpoint `info` provides you information about the device. 
 
 ***input*:**
 ```python
-{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}  # The device uuid from 3.
+{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}
 ```
 ***returns*:**
 ```python
@@ -76,11 +75,7 @@ Then you have 2 options:
 {'online': True}
 ```
 
-If you chose `private` you have 2 options.
-
-The next part of the endpoint is either a `device uuid`, `all` or `create`.
-
-The endpoint `all` returns a list of all devices of a user.
+* The endpoint `all` returns a list of all devices of a user.
 
 ***input*:**
 ```python
@@ -98,7 +93,7 @@ The endpoint `all` returns a list of all devices of a user.
     }]
 }
 ```
-The endpoint `create` creates a new device.
+* The endpoint `create` creates a new device.
 
 ***input*:**
 ```python
@@ -114,9 +109,7 @@ The endpoint `create` creates a new device.
     'name': 'dogmatix'
 }
 ```
-If the endpoint is a `user uuid` you have 4 options.
-
-The endpoint `info` provides you private information about a device.
+* The endpoint `info` provides you private information about a device.
 
 ***input*:**
 ```python
@@ -136,7 +129,7 @@ The endpoint `info` provides you private information about a device.
 }
 ```
 
-The endpoint `power` turns a device on/off.
+* The endpoint `power` turns a device on/off.
 
 ***input*:**
 ```python
@@ -156,7 +149,7 @@ The endpoint `power` turns a device on/off.
 }
 ```
 
-The endpoint `name` changes the name of a device.
+* The endpoint `change_name` changes the name of a device.
 
 ***input*:**
 ```python
@@ -177,7 +170,7 @@ The endpoint `name` changes the name of a device.
 }
 ```
 
-The endpoint `remove` deletes the device
+The endpoint `delete` deletes the device
 
 ***input*:**
 ```python
@@ -191,13 +184,9 @@ The endpoint `remove` deletes the device
 {'ok': True}
 ```
 
-If you want the `file` your next part of the endpoint is a `device uuid`
+#### If you want the `file` you have to chose between **5** endpoints.
 
-The next part of the endpoint is a `device uuid`.
-
-Now you you chose between the endpoints `all`, `create` or a `user uuid`.
-
-If you chose `create` the input **data** looks like this:
+* If you chose `create` the input **data** looks like this:
 
 ***input*:**
 ```python
@@ -218,7 +207,7 @@ If you chose `create` the input **data** looks like this:
 }
 ```
 
-If you chose `all` your input and output looks like this:
+* If you chose `all` your input and output looks like this:
 
 ***input*:**
 ```python
@@ -241,9 +230,7 @@ If you chose `all` your input and output looks like this:
 }
 ```
 
-Else you next part of the endpoint is a `file uuid`.
-
-The endpoint `info` gives you some information about the file.
+* The endpoint `info` gives you some information about the file.
 
 ***input*:**
 ```python
@@ -265,7 +252,7 @@ The endpoint `info` gives you some information about the file.
 }
 ```
 
-The endpoint `removes` deletes a file:
+* The endpoint `removes` deletes a file:
 
 ***input*:**
 ```python
@@ -282,7 +269,7 @@ The endpoint `removes` deletes a file:
 {'ok': True}
 ```
 
-The endpoint `update` updates a file:
+* The endpoint `update` updates a file:
 
 ***input*:**
 ```python
@@ -304,4 +291,4 @@ The endpoint `update` updates a file:
 }
 ```
 
-If something goes wrong, try to print the `['error']` of the response.
+> If something goes wrong, try to print the `['error']` of the response.
