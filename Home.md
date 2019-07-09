@@ -1,294 +1,363 @@
 # cryptic-device
-### Python MicroService for the community project Cryptic-Device
-##### There are two types of models:
----
-### Device:
-##### Explanation of *data* keys:
-1. `user_uuid` is the unique identifier for a user account in the game.
-2. `device_uuid` is the unique identifier for a device.
-3. `name` is the new name for changing a device's name.
-##### Explanation of *endpoints*:
-```r
-# Endpoints for user
+#### Python Microservice for the community project Cryptic
 
-/info          # Get information about a device -> device.serialize
-/ping          # Ping a device -> device.powered_on
-/power         # Turn the device on/off
-/change_name   # Change the name of the device
-/delete        # Delete a device
-/all           # Get a list of all devices
-/create        # Create a device
+### *Device*
+#### Explanation of dict keys:
+1. **user_uuid** is the unique identifier for a user account in the game.
+2. **device_uuid** is the unique identifier for a device.
+3. **name** is the new name for changing a device's name.
 
-# Endpoints for microservices
+#### User Endpoints:
+* Endpoint **['device', 'create']** is to create a new device:
 
-/exist         # Returns if a device exists
+    ***Input:***
 
-```
----
-### File:
-##### Explanation of *data* keys:
-1. `user_uuid` is the unique identifier for a user account in the game.
-2. `device_uuid` is the unique identifier for a device.
-3. `file_uuid` is the unique identifier for a file of a device.
-4. `filename` is for creating and updating a file.
-5. `content` is also for creating and updating a file.
-##### Explanation of endpoints:
-```r
-# Endpoints for user
+        {}
 
-/info           # Get information about a file
-/update         # Update a file
-/delete         # Delete a file
-/all            # Get all files of a device
-/create         # Create a new file
-```
----
-### Let's talk about the endpoints:
->The first part of the endpoint is either `device` or `file`, depending on what you want.
+    ***Returns:***
 
-#### If you want `device` you now have to choose **7** endpoints.
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+            "name": "titan",
+            "power": 1,
+            "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "powered_on": true
+        }
 
-* The endpoint `info` provides you information about the device. 
+    ***Errors:***
 
-***input*:**
-```python
-{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}
-```
-***returns*:**
-```python
-{
-    'powered_on': True, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19',
-    'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'power': 1, 
-    'name': 'kore'
-}
-```
-* The The endpoint `ping` shows if a device is online. 
+        {"error": "already_own_a_device", "origin": "user"}
 
-***input*:**
-```python
-{"device_uuid": "aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14"}
-```
-***returns*:**
-```python
-{'online': True}
-```
+* Endpoint **['device', 'all']** is to get a list of all devices:
 
-* The endpoint `all` returns a list of all devices of a user.
+    ***Input:***
 
-***input*:**
-```python
-{"user_uuid": "89f83474-4b65-4467-9bf8-8129d60e3e19"}  # The user uuid from your data
-```
-***returns*:**
-```python
-{
-    'devices': [{
-        'powered_on': True, 
-        'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-        'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-        'power': 1, 
-        'name': 'kore'
-    }]
-}
-```
-* The endpoint `create` creates a new device.
+        {}
 
-***input*:**
-```python
-{"user_uuid": "89f83474-4b65-4467-9bf8-8129d60e3e19"}  # The user uuid from your data
-```
-***returns*:**
-```python
-{
-    'powered_on': True, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'uuid': 'f817ded2-8f6c-4b58-a5f9-819047d7ff6d', 
-    'power': 1, 
-    'name': 'dogmatix'
-}
-```
-* The endpoint `info` provides you private information about a device.
+    ***Returns:***
 
-***input*:**
-```python
-{
-    'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19'
-}
-```
-***returns*:**
-```python
-{
-    'powered_on': True, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'power': 1, 
-    'name': 'kore'
-}
-```
+        {
+            "devices": [
+                {
+                    "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+                    "name": "titan",
+                    "power": 1,
+                    "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+                    "powered_on": true
+                }
+            ]
+        }
 
-* The endpoint `power` turns a device on/off.
 
-***input*:**
-```python
-{
-    'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19'
-}
-```
-***returns*:**
-```python
-{
-    'powered_on': False, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'power': 1, 
-    'name': 'kore'
-}
-```
+* Endpoint **['device', 'info']** is to get information about a device:
 
-* The endpoint `change_name` changes the name of a device.
+    ***Input:***
 
-***input*:**
-```python
-{
-    'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19',
-    'name': 'quint'
-}
-```
-***returns*:**
-```python
-{
-    'powered_on': True, 
-    'owner': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'power': 1, 
-    'name': 'quint'
-}
-```
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
 
-The endpoint `delete` deletes the device
+    ***Returns:***
 
-***input*:**
-```python
-{
-    'device_uuid': 'aa84a1ea-fd42-4cd0-a5ca-0bc9388d9b14', 
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19'
-}
-```
-***returns*:**
-```python
-{'ok': True}
-```
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+            "name": "titan",
+            "power": 1,
+            "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "powered_on": true
+        }
 
-#### If you want the `file` you have to chose between **5** endpoints.
+    ***Errors:***
 
-* If you chose `create` the input **data** looks like this:
+        {"error": "device_not_found", "origin": "user"}
 
-***input*:**
-```python
-{
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'filename': 'cryptic', 
-    'content': 'the best'
-}
-```
-***returns*:**
-```python
-{
-    'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'filename': 'cryptic', 
-    'uuid': '3fa20793-41cf-4508-bf54-476acc8b4c23', 
-    'content': 'the best'
-}
-```
+* Endpoint **['device', 'ping']** is to check if a device is powered on:
 
-* If you chose `all` your input and output looks like this:
+    ***Input:***
 
-***input*:**
-```python
-{
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'filename': 'cryptic', 
-    'content': 'the best'
-}
-```
-***returns*:**
-```python
-{
-    'files': [{
-        'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-        'content': 'the best', 
-        'uuid': '3fa20793-41cf-4508-bf54-476acc8b4c23', 
-        'filename': 'cryptic'
-    }]
-}
-```
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
 
-* The endpoint `info` gives you some information about the file.
+    ***Returns:***
 
-***input*:**
-```python
-{
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'filename': 'cryptic', 
-    'content': 'the best', 
-    'file_uuid': '718a808a-4001-46d1-9c36-b036f06d110e'
-}
-```
-***returns*:**
-```python
-{
-    'device': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'content': 'the best', 
-    'uuid': '718a808a-4001-46d1-9c36-b036f06d110e', 
-    'filename': 'cryptic'
-}
-```
+        {
+            "online": true
+        }
 
-* The endpoint `removes` deletes a file:
+    ***Errors:***
 
-***input*:**
-```python
-{
-    'user_uuid': '89f83474-4b65-4467-9bf8-8129d60e3e19', 
-    'device_uuid': '366a52a1-4f02-4087-a164-7c81a443b7d3', 
-    'filename': 'cryptic', 
-    'content': 'the best', 
-    'file_uuid': '718a808a-4001-46d1-9c36-b036f06d110e'
-}
-```
-***returns*:**
-```python
-{'ok': True}
-```
+        {"error": "device_not_found", "origin": "user"}
 
-* The endpoint `update` updates a file:
+* Endpoint **['device', 'power']** is to turn a device on/off:
 
-***input*:**
-```python
-{
-    'user_uuid': '9ec72068-5d62-45d5-bedf-612794ae6988', 
-    'device_uuid': '42e4d805-c627-413c-98d0-b618ae7e1754', 
-    'filename': 'new', 
-    'content': 'the better one', 
-    'file_uuid': '694f8bf2-b38e-4b0e-8266-b8c6864ab824'
-}
-```
-***returns*:**
-```python
-{
-    'device': '42e4d805-c627-413c-98d0-b618ae7e1754', 
-    'content': 'the better one', 
-    'uuid': '694f8bf2-b38e-4b0e-8266-b8c6864ab824', 
-    'filename': 'new'
-}
-```
+    ***Input:***
 
-> If something goes wrong, try to print the `['error']` of the response.
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
+
+    ***Returns:***
+
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+            "name": "titan",
+            "power": 1,
+            "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "powered_on": false
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+
+* Endpoint **['device', 'change_name']** is to change the name of a device:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "name": "foobar"
+        }
+
+    ***Returns:***
+
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+            "name": "foobar",
+            "power": 1,
+            "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "powered_on": true
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+
+* Endpoint **['device', 'delete']** is to delete a device:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
+
+    ***Returns:***
+
+        {
+            "ok": true
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+
+* Endpoint **['device', 'spot']** is to get a random device:
+
+    ***Input:***
+
+        {}
+
+    ***Returns:***
+
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86",
+            "name": "titan",
+            "power": 1,
+            "uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "powered_on": true
+        }
+
+
+#### Microservice Endpoints:
+* Endpoint **['device', 'exist']** is to check if a device exists:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
+
+    ***Returns:***
+
+        {
+            "exist": true
+        }
+
+
+* Endpoint **['device', 'owner']** is to get the owner of a device:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
+
+    ***Returns:***
+
+        {
+            "owner": "5f5ec275-f509-436a-a2b2-0800c8794c86"
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+
+### *File*
+#### Explanation of dict keys:
+1. **user_uuid** is the unique identifier for a user account in the game.
+2. **device_uuid** is the unique identifier for a device.
+3. **file_uuid** is the unique identifier for a file of a device.
+4. **filename** is the name of a file.
+5. **content** is the content of a file.
+
+#### User Endpoints:
+* Endpoint **['file', 'create']** is to create a new file:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "filename": "test.txt",
+            "content": "Hello World!"
+        }
+
+    ***Returns:***
+
+        {
+            "filename": "test.txt",
+            "device": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "content": "Hello World!"
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+        {"error": "file_already_exists", "origin": "user"}
+
+* Endpoint **['file', 'all']** is to get all files of a device:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef"
+        }
+
+    ***Returns:***
+
+        {
+            "files": [
+                {
+                    "filename": "test.txt",
+                    "device": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+                    "uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+                    "content": "Hello World!"
+                }
+            ]
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+
+* Endpoint **['file', 'info']** is to get information about a file:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "file_uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5"
+        }
+
+    ***Returns:***
+
+        {
+            "filename": "test.txt",
+            "device": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "content": "Hello World!"
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+        {"error": "file_not_found", "origin": "user"}
+
+* Endpoint **['file', 'move']** is to rename a file:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "file_uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "filename": "foobar"
+        }
+
+    ***Returns:***
+
+        {
+            "filename": "foobar",
+            "device": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "content": "Hello World!"
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+        {"error": "file_not_found", "origin": "user"}
+        {"error": "file_already_exists", "origin": "user"}
+
+* Endpoint **['file', 'update']** is to update the content of a file:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "file_uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "content": "asdf1234"
+        }
+
+    ***Returns:***
+
+        {
+            "filename": "test.txt",
+            "device": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5",
+            "content": "asdf1234"
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+        {"error": "file_not_found", "origin": "user"}
+
+* Endpoint **['file', 'delete']** is to delete a file:
+
+    ***Input:***
+
+        {
+            "device_uuid": "b927ad20-b367-47a1-8a0e-31f83539b7ef",
+            "file_uuid": "cabe8f66-96ac-45ad-8f94-44f54493f8f5"
+        }
+
+    ***Returns:***
+
+        {
+            "ok": true
+        }
+
+    ***Errors:***
+
+        {"error": "device_not_found", "origin": "user"}
+        {"error": "permission_denied", "origin": "user"}
+        {"error": "file_not_found", "origin": "user"}
