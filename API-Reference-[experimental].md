@@ -12,7 +12,13 @@ Responses:
   "uuid": "<UUID of the device [string, UUID]>",
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string]>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "hardware": [{
+    "uuid": "<UUID of the hardware part [string, UUID]>",
+    "device_uuid": "<UUID of the device the part belongs to, [string, UUID]>",
+    "hardware_element": "<Name of the part [string]",
+    "hardware_type": "<Type of the part (cpu, gpu, mainboard, disk or ram) [string]"
+  }]
 }
 ```
 - Device not found:
