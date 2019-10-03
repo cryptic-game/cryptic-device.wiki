@@ -3,7 +3,7 @@
 ## /device/info
 ### Returns public information about a device
 Required parameters:
-- `device_uuid`: The device \[*string*, UUID]
+- `device_uuid`: UUID of the device \[*string*, UUID]
 
 Responses:
 - Success:
@@ -21,19 +21,15 @@ Responses:
   }]
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/ping
 ### Returns power state of a device
 Required parameters:
-- `device_uuid`: The device to ping \[*string*, UUID]
+- `device_uuid`: UUID of the device \[*string*, UUID]
 
 Responses:
 - Device is online:
@@ -44,13 +40,9 @@ Responses:
 ```json
 {"online": false}
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/get_all
@@ -76,8 +68,8 @@ Required parameters:
 - `gpu`: The name of the graphics processing unit \[*string*]
 - `cpu`: The name of the central processing unit \[*string*]
 - `motherboard`: The name of the motherboard \[*string*]
-- `ram`: The name of the memory \[*string*]
-- `disk`: The name of the disk \[*string*]
+- `ram`: The names of the memory units \[*List[string]*]
+- `disk`: The names of the disks \[*List[string]*]
 
 Responses:
 - Success:
@@ -89,7 +81,7 @@ Responses:
   "powered_on": "<Device powered on [boolean]>"
 }
 ```
-- A part does not exist (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
+- A part does not exist in the game config (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
 ```json
 {"error": "element_<part>_not_found"}
 ```
@@ -120,10 +112,6 @@ Responses:
 - No hard drive was chosen:
 ```json
 {"error": "missing_hard_drive"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/starter_device
@@ -161,13 +149,13 @@ Responses:
   "powered_on": "<Device powered on [boolean]>"
 }
 ```
-- No permission to turn on/off the device
+- The device does not exist:
+```json
+{"error": "device_not_found", "origin": "user"}
+```
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/change_name
@@ -186,17 +174,13 @@ Responses:
   "powered_on": "<Device powered on [boolean]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- No permission to rename the device
+- No permission to access the device
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/delete
@@ -209,17 +193,13 @@ Responses:
 ```json
 {"ok": true}
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- No permission to delete the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /device/spot
@@ -237,10 +217,10 @@ Responses:
 }
 ```
 
-## /exist _\[MS]_
-### Returns whether a device with a certain UUID exists
+## /exist _[MS]_
+### Returns whether a device with a specific UUID exists
 Required parameters:
-- `device_uuid`: The UUID of the device you want to know whether it exists or not \[*string*, UUID]
+- `device_uuid`: UUID of the device you want to know whether it exists or not \[*string*, UUID]
 
 Responses:
 - The device exists:
@@ -253,18 +233,29 @@ Responses:
 ```
 
 ## /owner _\[MS]_
-### Returns the owner UUID of a certain device
+### Returns the owner of a specific device
 Required parameters:
-- `device_uuid`: The UUID of the device you want to know the owner from \[*string*, UUID]
+- `device_uuid`: UUID of the device you want to know the owner from \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
-{"owner": "<The UUID of the owner of the device [string, UUID]>"}
+{"owner": "<UUID of the owner of the device [string, UUID]>"}
 ```
-- `device_uuid` missing or invalid:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
+```
+
+## /delete_user _[MS]_
+### Deletes all devices of a user
+Required parameters:
+- `user_uuid` UUID of the user to delete \[*string*, UUID]
+
+Responses:
+- Success:
+```json
+{"ok": true}
 ```
 
 # Files
@@ -272,7 +263,7 @@ Responses:
 ## /file/all
 ### Returns all files of a device
 Required parameters:
-- `device_uuid`: The device you want to get all files from \[*string*, UUID]
+- `device_uuid`: UUID of the device you want to get all files from \[*string*, UUID]
 
 Responses:
 - Success:
@@ -286,25 +277,20 @@ Responses:
   }]
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- No permission to see the files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /file/info
 ### Returns information about a file
 Required parameters:
-- `device_uuid`: The device the file you want to get information about is on \[*string*, UUID]
-- `file_uuid`: The UUID of the file you want to get information about \[*string*, UUID]
-
+- `device_uuid`: UUID of the device the file you want to get information about is on \[*string*, UUID]
+- `file_uuid`: UUID of the file you want to get information about \[*string*, UUID]
 
 Responses:
 - Success:
@@ -316,29 +302,25 @@ Responses:
   "content": "<Content of the file [string]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- File not found:
+- The file does not exist:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
-- No permission to see the files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
-```
 
 ## /file/move
-### Moves a file to another location
+### Moves or renames a file to another location
 Required parameters:
-- `device_uuid`: The device the file you want to move is on \[*string*, UUID]
-- `file_uuid`: The UUID of the file you want to move \[*string*, UUID]
-- `filename`: The new filename \[*string*, 1-64 characters]
+- `device_uuid`: UUID of the device the file you want to move is on \[*string*, UUID]
+- `file_uuid`: UUID of the file you want to move \[*string*, UUID]
+- `filename`: New filename \[*string*, 1-64 characters]
 
 Responses:
 - Success:
@@ -350,11 +332,11 @@ Responses:
   "content": "<Content of the file [string]>"
 }
 ```
-- Device not found:
+- The device does ot exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- File not found:
+- The file does not exist:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
@@ -362,21 +344,17 @@ Responses:
 ```json
 {"error": "file_already_exists", "origin": "user"}
 ```
-- No permission to move files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /file/update
 ### Changes the content of a file
 Required parameters:
-- `device_uuid`: The device the file you want to change is on \[*string*, UUID]
-- `file_uuid`: The UUID of the file you want to change \[*string*, UUID]
-- `content`: The new content of the file \[*string*, 0-255 characters]
+- `device_uuid`: UUID of the device the file you want to change is on \[*string*, UUID]
+- `file_uuid`: UUID of the file you want to change \[*string*, UUID]
+- `content`: New content of the file \[*string*, 0-255 characters]
 
 Responses:
 - Success:
@@ -388,57 +366,49 @@ Responses:
   "content": "<Content of the file [string]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- File not found:
+- The file does not exist:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
-- No permission to change files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /file/delete
 ### Deletes a file
 Required parameters:
-- `device_uuid`: The device the file you want to delete is on \[*string*, UUID]
-- `file_uuid`: The UUID of the file you want to delete \[*string*, UUID]
+- `device_uuid`: UUID of the device the file you want to delete is on \[*string*, UUID]
+- `file_uuid`: UUID of the file you want to delete \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
 {"ok":  true}
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- File not found:
+- The file does not exist:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
-- No permission to delete files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /file/create
 ### Creates a new file
 Required parameters:
-- `device_uuid`: The UUID of the device to create the file on \[*string*, UUID]
-- `filename`: The name of the file you want to create \[*string*, 1-15 characters]
-- `content`: The content of the new file \[*string*, 0-255 characters]
+- `device_uuid`: UUID of the device to create the file on \[*string*, UUID]
+- `filename`: Name of the file you want to create \[*string*, 1-64 characters]
+- `content`: Content of the new file \[*string*, 0-255 characters]
 
 Responses:
 - Success:
@@ -450,21 +420,17 @@ Responses:
   "content": "<Content of the file [string]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
-- No permission to create files on the device:
+- No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
 - A file with the specified filename already exists:
 ```json
 {"error": "file_already_exists", "origin": "user"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 # Hardware
@@ -475,8 +441,8 @@ Required parameters:
 - `gpu`: The name of the graphics processing unit \[*string*]
 - `cpu`: The name of the central processing unit \[*string*]
 - `motherboard`: The name of the motherboard \[*string*]
-- `ram`: The name of the memory \[*string*]
-- `disk`: The name of the disk \[*string*]
+- `ram`: The names of the memory units \[*List[string]*]
+- `disk`: The names of the disks \[*List[string]*]
 
 Responses:
 - Success:
@@ -520,15 +486,11 @@ Responses:
 ```json
 {"error": "missing_hard_drive"}
 ```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
-```
 
 ## /hardware/resources
 ### Returns the current resource usage of the device
 Required parameters:
-- `device_uuid`: The device you want to know the resource usage of \[*string*, UUID]
+- `device_uuid`: UUID of the device you want to know the resource usage of \[*string*, UUID]
 
 Responses:
 - Success:
@@ -541,31 +503,65 @@ Responses:
     "network": "<Network usage [number, 0-1]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found"}
 ```
 
-## /hardware/register _\[MS]_
-### <!-- To do: add description -->
+## /hardware/process
+### Returns the resource usage of a service
 Required parameters:
-- `device_uuid`: \[*string*, UUID]
-- `service_uuid`: \[*string*, UUID]
-- `user`: \[*string*, UUID]
+- `service_uuid`: UUID of the service [*string*, UUID]
+
+Responses:
+- Success:
+```json
+{
+    "cpu": "<CPU usage [number, 0-1]>",
+    "ram": "<RAM usage [number, 0-1]>",
+    "gpu": "<GPU usage [number, 0-1]>",
+    "disk": "<Disk usage [number, 0-1]>",
+    "network": "<Network usage [number, 0-1]>"
+}
+```
+- The service does not exist:
+```json
+{"error": "service_not_found"}
+```
+
+## /hardware/list _[MS]_
+### Returns the game configuration
+No parameters.
+
+Responses:
+- Success:
+see [game configuration](https://github.com/cryptic-game/cryptic-device/blob/experimental/app/vars.py)
+
+## /hardware/register _\[MS]_
+### Registers a new service and scales the other services on the device accordingly
+Required parameters:
+- `device_uuid`: UUID of the device the new service is running on \[*string*, UUID]
+- `service_uuid`: UUID of the new service \[*string*, UUID]
+- `user`: UUID of the owner of the new service \[*string*, UUID]
+- `cpu`: Requested cpu usage of the new service [*number*]
+- `ram`: Requested ram usage of the new service [*number*]
+- `gpu`: Requested gpu usage of the new service [*number*]
+- `disk`: Requested disk usage of the new service [*number*]
+- `network`: Requested network usage of the new service [*number*]
 
 Responses:
 - Success:
 ```json
 {
     "service_uuid": "The UUID of the service [string, UUID]",
-    "cpu": "<[number]>",
-    "ram": "<[number]>",
-    "gpu": "<[number]>",
-    "disk": "<[number]>",
-    "network": "<[number]>"
+    "cpu": "<CPU usage [number, 0-1]>",
+    "ram": "<RAM usage [number, 0-1]>",
+    "gpu": "<GPU usage [number, 0-1]>",
+    "disk": "<Disk usage [number, 0-1]>",
+    "network": "<Network usage [number, 0-1]>"
 }
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
@@ -575,18 +571,18 @@ Responses:
 ```
 
 ## /hardware/stop _\[MS]_
-### <!-- To do: add description -->
+### Unregisters a service and scales all other services on the device accordingly
 Required parameters:
-- `device_uuid`: \[*string*, UUID]
-- `service_uuid`: \[*string*, UUID]
-- `user`: \[*string*, UUID]
+- `device_uuid`: UUID of the device the service is running on \[*string*, UUID]
+- `service_uuid`: UUID of the service \[*string*, UUID]
+- `user`: UUID of the owner of the service \[*string*, UUID]
 
 Responses:
 - Success:
 ```json
-{"success": true}
+{"ok": true}
 ```
-- Device not found:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
@@ -596,29 +592,30 @@ Responses:
 ```
 
 ## /hardware/scale _\[MS]_
-### <!-- To do: add description -->
+### Updates the requested resources of a service and scales all other services accordingly
 Required parameters:
 - `device_uuid`: \[*string*, UUID]
 - `service_uuid`: \[*string*, UUID]
 - `user`: \[*string*, UUID]`
+- `cpu`: Requested cpu usage of the service [*number*]
+- `ram`: Requested ram usage of the service [*number*]
+- `gpu`: Requested gpu usage of the service [*number*]
+- `disk`: Requested disk usage of the service [*number*]
+- `network`: Requested network usage of the service [*number*]
 
 Responses:
 - Success:
 ```json
 {
     "service_uuid": "The UUID of the service [string, UUID]",
-    "cpu": "<[number]>",
-    "ram": "<[number]>",
-    "gpu": "<[number]>",
-    "disk": "<[number]>",
-    "network": "<[number]>"
+    "cpu": "<CPU usage [number, 0-1]>",
+    "ram": "<RAM usage [number, 0-1]>",
+    "gpu": "<GPU usage [number, 0-1]>",
+    "disk": "<Disk usage [number, 0-1]>",
+    "network": "<Network usage [number, 0-1]>"
 }
 ```
-- Device not found:
-```json
-{"error": "device_not_found", "origin": "user"}
-```
-- The service was not found:
+- The service does not exist:
 ```json
 {"error": "service_not_found", "origin": "service"}
 ```
