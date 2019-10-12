@@ -45,7 +45,7 @@ Responses:
 {"error": "device_not_found", "origin": "user"}
 ```
 
-## /device/get_all
+## /device/all
 ### Returns all devices you own
 No parameters
 
