@@ -1,6 +1,6 @@
 # Hardware
 
-## update-workload
+## resource-usage
 ### Notifies a changed resource usage of a device
 Structure:
 ```json
