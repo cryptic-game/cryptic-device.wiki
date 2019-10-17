@@ -304,8 +304,8 @@ Responses:
   "device": "<UUID of the device the file is on [string, UUID]>",
   "filename": "<Name of the file [string]>",
   "content": "<Content of the file [string]>",
-  "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
-  "is_directory": "<If the file is a diretory [boolean]>",
+  "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
+  "is_directory": "<If the file is a directory [boolean]>",
   "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
@@ -402,6 +402,10 @@ Responses:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
+- No permission to access the device:
+```json
+{"error": "permission_denied", "origin": "user"}
+```
 - Directories can not be updated:
 ```json
 {"error": "directories_can_not_be_updated", "origin": "user"}
@@ -475,7 +479,7 @@ Responses:
 ```
 - The parent directory for the new file does not exist:
 ```json
-{"error": "parent directory for new file does not exist", "origin": "user"}
+{"error": "parent_directory_not_found", "origin": "user"}
 ```
 - If the new file is a direcotry, it can not have a another content value than "":
 ```json
