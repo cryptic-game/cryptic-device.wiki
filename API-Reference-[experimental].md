@@ -274,7 +274,10 @@ Responses:
     "uuid": "<UUID of the file [string, UUID]>",
     "device": "<UUID of the device the file is on [string, UUID]>",
     "filename": "<Name of the file [string]>",
-    "content": "<Content of the file [string]>"
+    "content": "<Content of the file [string]>",
+    "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
+    "is_directory": "<If the file is a diretory [boolean]>",
+    "is_changeable": "<If the file is changeable [boolean]>"
   }]
 }
 ```
@@ -300,7 +303,10 @@ Responses:
   "uuid": "<UUID of the file [string, UUID]>",
   "device": "<UUID of the device the file is on [string, UUID]>",
   "filename": "<Name of the file [string]>",
-  "content": "<Content of the file [string]>"
+  "content": "<Content of the file [string]>",
+  "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
+  "is_directory": "<If the file is a diretory [boolean]>",
+  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
@@ -332,7 +338,10 @@ Responses:
   "uuid": "<UUID of the file [string, UUID]>",
   "device": "<UUID of the device the file is on [string, UUID]>",
   "filename": "<Name of the file [string]>",
-  "content": "<Content of the file [string]>"
+  "content": "<Content of the file [string]>",
+  "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
+  "is_directory": "<If the file is a diretory [boolean]>",
+  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does ot exist:
@@ -379,7 +388,10 @@ Responses:
   "uuid": "<UUID of the file [string, UUID]>",
   "device": "<UUID of the device the file is on [string, UUID]>",
   "filename": "<Name of the file [string]>",
-  "content": "<Content of the file [string]>"
+  "content": "<Content of the file [string]>",
+  "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
+  "is_directory": "<If the file is a diretory [boolean]>",
+  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
@@ -443,7 +455,10 @@ Responses:
   "uuid": "<UUID of the file [string, UUID]>",
   "device": "<UUID of the device the file is on [string, UUID]>",
   "filename": "<Name of the file [string]>",
-  "content": "<Content of the file [string]>"
+  "content": "<Content of the file [string]>",
+  "parent_dir_uuid": "<UUID of the direcotry the file is in [string, UUID]>",
+  "is_directory": "<If the file is a diretory [boolean]>",
+  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
