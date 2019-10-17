@@ -264,6 +264,7 @@ Responses:
 ### Returns all files of a device
 Required parameters:
 - `device_uuid`: UUID of the device you want to get all files from \[*string*, UUID]
+- `parent_dir_uuid`: UUID of the parent directory you want to get all files from \[*string*, UUID]
 
 Responses:
 - Success:
@@ -320,7 +321,9 @@ Responses:
 Required parameters:
 - `device_uuid`: UUID of the device the file you want to move is on \[*string*, UUID]
 - `file_uuid`: UUID of the file you want to move \[*string*, UUID]
-- `filename`: New filename \[*string*, 1-64 characters]
+- `new_parent_dir_uuid`: UUID of the directory you want to move the file to \[*string*, UUID]
+- `new_filename`: New filename \[*string*, 1-64 characters]
+
 
 Responses:
 - Success:
@@ -348,6 +351,19 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
+- The file is not changeable:
+```json
+{"error": "file_not_changeable", "origin": "user"}
+```
+- The directory you want to move the file to does not exist:
+```json
+{"error": "parent_directory_not_found", "origin": "user"}
+```
+- You can not move the directory in itself or a subdirectory of itself:
+```json
+{"error": "can_not_move_dir_into_itself", "origin": "user"}
+```
+
 
 ## /file/update
 ### Changes the content of a file
@@ -374,9 +390,13 @@ Responses:
 ```json
 {"error": "file_not_found", "origin": "user"}
 ```
-- No permission to access the device:
+- Directories can not be updated:
 ```json
-{"error": "permission_denied", "origin": "user"}
+{"error": "directories_can_not_be_updated", "origin": "user"}
+```
+- The file is not changeable:
+```json
+{"error": "file_not_changeable", "origin": "user"}
 ```
 
 ## /file/delete
@@ -402,6 +422,10 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
+- The file is not changeable:
+```json
+{"error": "file_not_changeable", "origin": "user"}
+```
 
 ## /file/create
 ### Creates a new file
@@ -409,6 +433,8 @@ Required parameters:
 - `device_uuid`: UUID of the device to create the file on \[*string*, UUID]
 - `filename`: Name of the file you want to create \[*string*, 1-64 characters]
 - `content`: Content of the new file \[*string*, 0-255 characters]
+- `parent_dir_uuid`: UUID of the directory to create the file into \[*string*, UUID]
+- `is_directory`: Boolean if the new file is a directory \[*boolean*]
 
 Responses:
 - Success:
@@ -431,6 +457,14 @@ Responses:
 - A file with the specified filename already exists:
 ```json
 {"error": "file_already_exists", "origin": "user"}
+```
+- The parent directory for the new file does not exist:
+```json
+{"error": "parent directory for new file does not exist", "origin": "user"}
+```
+- If the new file is a direcotry, it can not have a another content value than "":
+```json
+{"error": "directory_can_not_have_textcontent", "origin": "user"}
 ```
 
 # Hardware
