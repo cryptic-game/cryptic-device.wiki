@@ -582,7 +582,7 @@ Responses:
 {"error": "service_not_found"}
 ```
 
-## /hardware/list _[MS]_
+## /hardware/list
 ### Returns the game configuration
 No parameters.
 
