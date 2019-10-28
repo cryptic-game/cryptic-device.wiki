@@ -186,6 +186,10 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
+```
 
 ## /device/delete
 ### Deletes a device, including services
@@ -234,6 +238,25 @@ Responses:
 - The device does not exist:
 ```json
 {"exist": false}
+```
+
+## /ping _\[MS]_
+### Returns if the device is powered on
+Required parameters:
+- `device_uuid`: UUID of the device \[*string*, UUID]
+
+Responses:
+- Device is powered on:
+```json
+{"online": true}
+```
+- Device is powered off:
+```json
+{"online": false}
+```
+- The device does not exist:
+```json
+{"error": "device_not_found", "origin": "user"}
 ```
 
 ## /owner _\[MS]_
@@ -293,6 +316,10 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
+```
 
 ## /file/info
 ### Returns information about a file
@@ -324,6 +351,10 @@ Responses:
 - No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
+```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
 ```
 
 ## /file/move
@@ -376,6 +407,10 @@ Responses:
 ```json
 {"error": "can_not_move_dir_into_itself", "origin": "user"}
 ```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
+```
 
 
 ## /file/update
@@ -418,6 +453,10 @@ Responses:
 ```json
 {"error": "file_not_changeable", "origin": "user"}
 ```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
+```
 
 ## /file/delete
 ### Deletes a file
@@ -445,6 +484,10 @@ Responses:
 - The file is not changeable:
 ```json
 {"error": "file_not_changeable", "origin": "user"}
+```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
 ```
 
 ## /file/create
@@ -488,6 +531,10 @@ Responses:
 - If the new file is a directory, it can not have a another content value than "":
 ```json
 {"error": "directory_can_not_have_textcontent", "origin": "user"}
+```
+- The device is powered off
+```json
+{"error": "device_powered_off", "origin": "user"}
 ```
 
 # Hardware
