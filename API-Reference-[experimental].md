@@ -83,7 +83,7 @@ Responses:
 ```
 - You already reached the maximum number of devices a user can have:
 ```json
-{"error": "maximum_devices_reached", origin: "user"}
+{"error": "maximum_devices_reached", "origin": "user"}
 ```
 - A part does not exist in the game config (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
 ```json
