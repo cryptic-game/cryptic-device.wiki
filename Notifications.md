@@ -7,7 +7,7 @@ Structure:
 {
   "notify-id": "resource-usage",
   "origin": "<device-hardware-register, device-hardware-scale or device-hardware-stop>",
-  "device-uuid": "<UUID of the device with the changed workload [string, UUID]>",
+  "device_uuid": "<UUID of the device with the changed workload [string, UUID]>",
   "data": {
     "cpu": "<CPU usage [number, 0-1]>",
     "ram": "<RAM usage [number, 0-1]>",
