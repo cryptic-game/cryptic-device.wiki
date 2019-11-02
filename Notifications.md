@@ -1,3 +1,25 @@
+# Files
+
+## file-update
+### Notifies a changed file
+Structure:
+```json
+{
+    "notify-id": "file-update",
+    "origin": "<create/delete/update [string]>",
+    "device_uuid": "<UUID of the affected device [string, UUID]>",
+    "data": {
+        "created": ["<UUID of the created file [string, UUID]>"],
+        "deleted": ["<UUID of the deleted file {string, UUID]>"],
+        "changed": ["<UUID of the changed file [string, UUID]>"]
+    }
+}
+```
+Origin:
+- `create`: A file has been created
+- `delete`: A file has been deleted
+- `update`: A file has been modified
+
 # Hardware
 
 ## resource-usage
