@@ -304,7 +304,6 @@ Responses:
     "content": "<Content of the file [string]>",
     "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
     "is_directory": "<If the file is a directory [boolean]>",
-    "is_changeable": "<If the file is changeable [boolean]>"
   }]
 }
 ```
@@ -337,7 +336,6 @@ Responses:
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
   "is_directory": "<If the file is a directory [boolean]>",
-  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
@@ -376,7 +374,6 @@ Responses:
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
   "is_directory": "<If the file is a directory [boolean]>",
-  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does ot exist:
@@ -394,10 +391,6 @@ Responses:
 - No permission to access the device:
 ```json
 {"error": "permission_denied", "origin": "user"}
-```
-- The file is not changeable:
-```json
-{"error": "file_not_changeable", "origin": "user"}
 ```
 - The directory you want to move the file to does not exist:
 ```json
@@ -430,7 +423,6 @@ Responses:
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
   "is_directory": "<If the file is a directory [boolean]>",
-  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
@@ -448,10 +440,6 @@ Responses:
 - Directories can not be updated:
 ```json
 {"error": "directories_can_not_be_updated", "origin": "user"}
-```
-- The file is not changeable:
-```json
-{"error": "file_not_changeable", "origin": "user"}
 ```
 - The device is powered off
 ```json
@@ -481,10 +469,6 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
-- The file is not changeable:
-```json
-{"error": "file_not_changeable", "origin": "user"}
-```
 - The device is powered off
 ```json
 {"error": "device_powered_off", "origin": "user"}
@@ -509,7 +493,6 @@ Responses:
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
   "is_directory": "<If the file is a directory [boolean]>",
-  "is_changeable": "<If the file is changeable [boolean]>"
 }
 ```
 - The device does not exist:
