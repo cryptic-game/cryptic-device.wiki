@@ -65,11 +65,14 @@ Responses:
 ## /device/create
 ### Creates a device
 Required parameters:
-- `gpu`: The name of the graphics processing unit \[*string*]
-- `cpu`: The name of the central processing unit \[*string*]
-- `motherboard`: The name of the motherboard \[*string*]
+- `gpu`: The names of the graphics processing units \[*List[string]*]
+- `cpu`: The names of the central processing units \[*List[string]*]
+- `mainboard`: The name of the mainboard \[*string*]
 - `ram`: The names of the memory units \[*List[string]*]
 - `disk`: The names of the disks \[*List[string]*]
+- `processorCooler`: The names of the cpu coolers \[*List[string]*]
+- `powerPack`: The name of the power pack \[*string*]
+- `case`: The name of the case \[*string*]
 
 Responses:
 - Success:
@@ -85,37 +88,77 @@ Responses:
 ```json
 {"error": "maximum_devices_reached", "origin": "user"}
 ```
-- A part does not exist in the game config (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
+- A part does not exist in the game config (`gpu`, `cpu`, `mainboard`, `ram`, `disk`, `processorCooler`, `powerPack` or `case`):
 ```json
 {"error": "element_<part>_not_found"}
 ```
-- A part is missing from the inventory (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
+- A part is missing from the inventory (`gpu`, `cpu`, `mainboard`, `ram`, `disk`, `processorCooler`, `powerPack` or `case`):
 ```json
 {"error": "<part>_not_in_inventory"}
 ```
-- The motherboard socket is not compatible with the cpu:
+- No cpu was chosen:
 ```json
-{"error": "incompatible_cpu_socket"}
-```
-- The motherboard has not enough ram slots:
-```json
-{"error": "not_enough_ram_slots"}
-```
-- A ram type is incompatible with the motherboard:
-```json
-{"error": "incompatible_ram_types"}
-```
-- The drive interface is not compatible with the motherboard:
-```json
-{"error": "incompatible_drive_interface"}
+{"error": "missing_cpu"}
 ```
 - No memory was chosen:
 ```json
 {"error": "missing_ram"}
 ```
-- No hard drive was chosen:
+- No disk was chosen:
 ```json
-{"error": "missing_hard_drive"}
+{"error": "missing_disk"}
+```
+- The number of cpu coolers does not match the number of cpus:
+```json
+{"error": "invalid_amount_of_cpu_coolers"}
+```
+- The case is not compatible with the mainboard:
+```json
+{"error": "incompatible_case"}
+```
+- The mainboard does not have enough cpu slots:
+```json
+{"error": "not_enough_cpu_slots"}
+```
+- One of the cpu sockets is not compatible with the mainboard
+```json
+{"error": "incompatible_cpu_socket"}
+```
+- One of the cpu cooler sockets is not compatible with the mainboard
+```json
+{"error": "incompatible_cooler_socket"}
+```
+- An external gpu is required but not installed:
+```json
+{"error": "missing_external_gpu"}
+```
+- A gpu is not compatible with the motherboard:
+```json
+{"error": "no_compatible_expansion_slot_for_gpu"}
+```
+- A disk is not compatible with the motherboard:
+```json
+{"error": "no_compatible_expansion_slot_for_disk"}
+```
+- The mainboard does not have enough ram slots:
+```json
+{"error": "not_enough_ram_slots"}
+```
+- One of the ram units is not compatible with the mainboard because of the ram type:
+```json
+{"error": "incompatible_ram_type"}
+```
+- One of the ram units is not compatible with the mainboard because of the frequency:
+```json
+{"error": "incompatible_ram_frequency"}
+```
+- The total ram limit of the mainboard has been exceeded:
+```json
+{"error": "ram_limit_exceeded"}
+```
+- The power pack is insufficient:
+```json
+{"error": "insufficient_power_pack"}
 ```
 
 ## /device/starter_device
@@ -303,7 +346,7 @@ Responses:
     "filename": "<Name of the file [string]>",
     "content": "<Content of the file [string]>",
     "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
-    "is_directory": "<If the file is a directory [boolean]>",
+    "is_directory": "<If the file is a directory [boolean]>"
   }]
 }
 ```
@@ -335,7 +378,7 @@ Responses:
   "filename": "<Name of the file [string]>",
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
-  "is_directory": "<If the file is a directory [boolean]>",
+  "is_directory": "<If the file is a directory [boolean]>"
 }
 ```
 - The device does not exist:
@@ -373,10 +416,10 @@ Responses:
   "filename": "<Name of the file [string]>",
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
-  "is_directory": "<If the file is a directory [boolean]>",
+  "is_directory": "<If the file is a directory [boolean]>"
 }
 ```
-- The device does ot exist:
+- The device does not exist:
 ```json
 {"error": "device_not_found", "origin": "user"}
 ```
@@ -422,7 +465,7 @@ Responses:
   "filename": "<Name of the file [string]>",
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
-  "is_directory": "<If the file is a directory [boolean]>",
+  "is_directory": "<If the file is a directory [boolean]>"
 }
 ```
 - The device does not exist:
@@ -492,7 +535,7 @@ Responses:
   "filename": "<Name of the file [string]>",
   "content": "<Content of the file [string]>",
   "parent_dir_uuid": "<UUID of the directory the file is in [string, UUID]>",
-  "is_directory": "<If the file is a directory [boolean]>",
+  "is_directory": "<If the file is a directory [boolean]>"
 }
 ```
 - The device does not exist:
@@ -525,11 +568,7 @@ Responses:
 ## /hardware/build
 ### Checks if all parts of a device build are compatible and returns the performance of it
 Required parameters:
-- `gpu`: The name of the graphics processing unit \[*string*]
-- `cpu`: The name of the central processing unit \[*string*]
-- `motherboard`: The name of the motherboard \[*string*]
-- `ram`: The names of the memory units \[*List[string]*]
-- `disk`: The names of the disks \[*List[string]*]
+same as [/device/create](#devicecreate)
 
 Responses:
 - Success:
@@ -545,34 +584,7 @@ Responses:
   ]
 }
 ```
-- A part does not exist (`gpu`, `cpu`, `motherboard`, `ram` or `disk`):
-```json
-{"error": "element_<part>_not_found"}
-```
-- The motherboard socket is not compatible with the cpu:
-```json
-{"error": "incompatible_cpu_socket"}
-```
-- The motherboard has not enough ram slots:
-```json
-{"error": "not_enough_ram_slots"}
-```
-- A ram type is incompatible with the motherboard:
-```json
-{"error": "incompatible_ram_types"}
-```
-- The drive interface is not compatible with the motherboard:
-```json
-{"error": "incompatible_drive_interface"}
-```
-- No memory was chosen:
-```json
-{"error": "missing_ram"}
-```
-- No hard drive was chosen:
-```json
-{"error": "missing_hard_drive"}
-```
+- Errors: same as [/device/create](#devicecreate)
 
 ## /hardware/resources
 ### Returns the current resource usage of the device
