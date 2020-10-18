@@ -13,6 +13,7 @@ Responses:
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string]>",
   "powered_on": "<Device powered on [boolean]>",
+  "starter_device": "<Device is the starter device [boolean]>",
   "hardware": [{
     "uuid": "<UUID of the hardware part [string, UUID]>",
     "device_uuid": "<UUID of the device the part belongs to, [string, UUID]>",
@@ -57,7 +58,8 @@ Responses:
     "uuid": "<UUID of the device [string, UUID]>",
     "name": "<Name of the device [string]>",
     "owner": "<Owner of the device [string, UUID]>",
-    "powered_on": "<Device powered on [boolean]>"
+    "powered_on": "<Device powered on [boolean]>",
+    "starter_device": "<Device is the starter device [boolean]>"
   }]
 }
 ```
@@ -81,7 +83,8 @@ Responses:
   "uuid": "<UUID of the device [string, UUID]>",
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string, UUID]>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "starter_device": false
 }
 ```
 - You already reached the maximum number of devices a user can have:
@@ -172,7 +175,8 @@ Responses:
   "uuid": "<UUID of the device [string, UUID]>",
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string, UUID]>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "starter_device": true
 }
 ```
 - You already have a device:
@@ -193,7 +197,8 @@ Responses:
   "uuid": "<UUID of the device [string, UUID]>",
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string, UUID]>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "starter_device": "<Device is the starter device [boolean]>",
 }
 ```
 - The device does not exist:
@@ -218,7 +223,8 @@ Responses:
   "uuid": "<UUID of the device>",
   "name": "<Name of the device>",
   "owner": "<Owner of the device>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "starter_device": "<Device is the starter device [boolean]>",
 }
 ```
 - The device does not exist:
@@ -252,6 +258,10 @@ Responses:
 ```json
 {"error": "permission_denied", "origin": "user"}
 ```
+- The device cannot be deleted because it is the starter device:
+```json
+{"error": "device_is_starter_device", "origin": "user"}
+```
 
 ## /device/spot
 ### Returns a random device
@@ -264,7 +274,8 @@ Responses:
   "uuid": "<UUID of the device [string, UUID]>",
   "name": "<Name of the device [string]>",
   "owner": "<Owner of the device [string, UUID]>",
-  "powered_on": "<Device powered on [boolean]>"
+  "powered_on": "<Device powered on [boolean]>",
+  "starter_device": "<Device is the starter device [boolean]>",
 }
 ```
 
