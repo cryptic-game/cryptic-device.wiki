@@ -606,11 +606,17 @@ Responses:
 - Success:
 ```json
 {
-    "cpu": "<CPU usage [number, 0-1]>",
-    "ram": "<RAM usage [number, 0-1]>",
-    "gpu": "<GPU usage [number, 0-1]>",
-    "disk": "<Disk usage [number, 0-1]>",
-    "network": "<Network usage [number, 0-1]>"
+    "uuid": "<UUID of the device [string, UUID]>",
+    "performance_cpu": "<CPU performance [number]>",
+    "performance_ram": "<RAM performance [number]>",
+    "performance_gpu": "<GPU performance [number]>",
+    "performance_disk": "<Disk performance [number]>",
+    "performance_network": "<Network performance [number]>",
+    "usage_cpu": "<CPU usage [number]>",
+    "usage_ram": "<RAM usage [number]>",
+    "usage_gpu": "<GPU usage [number]>",
+    "usage_disk": "<Disk usage [number]>",
+    "usage_network": "<Network usage [number]>"
 }
 ```
 - The device does not exist:
@@ -627,11 +633,11 @@ Responses:
 - Success:
 ```json
 {
-    "cpu": "<CPU usage [number, 0-1]>",
-    "ram": "<RAM usage [number, 0-1]>",
-    "gpu": "<GPU usage [number, 0-1]>",
-    "disk": "<Disk usage [number, 0-1]>",
-    "network": "<Network usage [number, 0-1]>"
+    "cpu": "<CPU usage [number]>",
+    "ram": "<RAM usage [number]>",
+    "gpu": "<GPU usage [number]>",
+    "disk": "<Disk usage [number]>",
+    "network": "<Network usage [number]>"
 }
 ```
 - The service does not exist:
